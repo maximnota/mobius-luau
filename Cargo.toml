@@ -1,0 +1,21 @@
+[package]
+name = "wrath-luau"
+version = "0.1.0"
+edition = "2024"
+description = "Luau scripting for the Wrath game engine"
+
+[[bin]]
+name = "wrath-luau"
+path = "src/main.rs"
+
+[dependencies]
+#the engine straight from GitHub; `cargo update -p wrath-game-engine` pulls its latest commit
+wrath-game-engine = { git = "https://github.com/maximnota/wrath-game-engine" }
+glam = "0.34.3"
+#Luau is compiled in from source, nothing to install
+mlua = { version = "0.12", features = ["luau"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true

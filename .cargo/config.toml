@@ -1,0 +1,4 @@
+[env]
+# SDL2 2.26 (built by fermium's static_bundled_build) declares an old
+# cmake_minimum_required that CMake 4+ refuses; this lets it configure anyway.
+CMAKE_POLICY_VERSION_MINIMUM = "3.5"
