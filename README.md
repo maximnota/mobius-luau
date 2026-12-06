@@ -54,3 +54,7 @@ Not bound yet: particles, custom shaders, and `require` of other script files.
 ## How `run` works
 
 The engine's `run` takes a Rust closure and holds the engine mutably for the whole loop. The runner passes Luau the `&mut Engine` each frame's closure receives, so the engine and every handle keep working inside the callback. Calling `run` again from inside the callback is an error.
+
+## Colours
+
+Colours are tables of red, green, blue, alpha from 0 to 1. To use 0-255 numbers or hex codes instead, use `wrath.rgb(255, 128, 0)` or `wrath.hex("#ff8000")`. A hex string also works anywhere a colour is taken: `cube.color = "#ff8000"`.

@@ -67,10 +67,26 @@ impl FromLua for V4 {
                 let w = t.get::<Option<f32>>(4)?.unwrap_or(1.0);
                 Ok(V4(Vec4::new(n(1)?, n(2)?, n(3)?, w)))
             }
+            Value::String(ref code) => {
+                let code = code.to_str()?.to_string();
+                parse_hex(&code).map(V4).ok_or_else(|| fail(format!("{code:?} isn't a colour code; use one like \"#ff8000\"")))
+            }
             Value::Vector(_) | Value::Table(_) => Ok(V4(V3::from_lua(value, lua)?.0.extend(1.0))),
             other => Err(fail(format!("Expected a table of 3 or 4 numbers, got {}", other.type_name()))),
         }
     }
+}
+
+/// "#ff8000", "ff8000cc" or "#f80" as a 0-1 colour.
+fn parse_hex(code: &str) -> Option<Vec4> {
+    let code = code.trim().trim_start_matches('#');
+    let digits: Vec<u8> = code.chars().map(|c| c.to_digit(16).map(|d| d as u8)).collect::<Option<_>>()?;
+    let bytes: Vec<u8> = match digits.len() {
+        3 | 4 => digits.iter().map(|d| d * 17).collect(),
+        6 | 8 => digits.chunks(2).map(|p| p[0] * 16 + p[1]).collect(),
+        _ => return None,
+    };
+    Some(Vec4::new(bytes[0] as f32, bytes[1] as f32, bytes[2] as f32, *bytes.get(3).unwrap_or(&255) as f32) / 255.0)
 }
 
 impl IntoLua for V4 {
@@ -603,6 +619,10 @@ fn wrath_module(lua: &Lua) -> LuaResult<Table> {
             }))))
         })?,
     )?;
+    // colours from 0-255 numbers or hex codes: wrath.rgb(255, 128, 0) / wrath.hex("#ff8000")
+    // (anywhere a colour is taken, a hex code string works too)
+    wrath.set("rgb", lua.create_function(|_, (r, g, b, a): (f32, f32, f32, Option<f32>)| Ok(V4(Vec4::new(r, g, b, a.unwrap_or(255.0)) / 255.0)))?)?;
+    wrath.set("hex", lua.create_function(|_, code: String| parse_hex(&code).map(V4).ok_or_else(|| fail(format!("{code:?} isn't a colour code; use one like \"#ff8000\""))))?)?;
     wrath.set("version", env!("CARGO_PKG_VERSION"))?;
     Ok(wrath)
 }
