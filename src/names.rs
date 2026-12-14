@@ -1,7 +1,7 @@
 //! Turns the strings scripts use ("space", "cube", "gold"...) into the engine's types.
 //! Scripting languages have no Rust enums, so names are the friendliest way in.
 
-use wrath_game_engine::{Key, MaterialPreset, Primitive, Shading, TextAlign, ToneMapping};
+use mobius_game_engine::{Key, MaterialPreset, Primitive, Shading, TextAlign, ToneMapping};
 
 /// Lower case, without spaces, dashes or underscores, so "Left Shift", "left_shift" and "LEFTSHIFT" all match.
 fn normalise(name: &str) -> String {
@@ -147,9 +147,9 @@ pub fn tone_mapping_name(tone_mapping: ToneMapping) -> &'static str {
 
 /// Every render setting a script can read or change, so both getters and setters share one list.
 pub enum Setting {
-    Bool(fn(&mut wrath_game_engine::RenderSettings) -> &mut bool),
-    Float(fn(&mut wrath_game_engine::RenderSettings) -> &mut f32),
-    Int(fn(&mut wrath_game_engine::RenderSettings) -> &mut u32),
+    Bool(fn(&mut mobius_game_engine::RenderSettings) -> &mut bool),
+    Float(fn(&mut mobius_game_engine::RenderSettings) -> &mut f32),
+    Int(fn(&mut mobius_game_engine::RenderSettings) -> &mut u32),
     ToneMapping,
 }
 

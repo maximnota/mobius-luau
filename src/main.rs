@@ -1,7 +1,7 @@
-//! Runs a Luau game script with the Wrath engine:  `wrath-luau game.luau`
+//! Runs a Luau game script with the Mobius engine:  `mobius-luau game.luau`
 //!
 //! ```lua
-//! local engine = wrath.new("Hello", 1280, 720)
+//! local engine = mobius.new("Hello", 1280, 720)
 //! local cube = engine:add_object("cube")
 //! engine:run(function(dt) cube:rotate(vector.create(0, 1, 0), 90 * dt) end)
 //! ```
@@ -18,7 +18,7 @@ use std::rc::Rc;
 
 use glam::{EulerRot, Quat, Vec3, Vec4};
 use mlua::{FromLua, Function, IntoLua, Lua, MetaMethod, Table, UserData, UserDataFields, UserDataMethods, Value};
-use wrath_game_engine as w;
+use mobius_game_engine as w;
 
 type LuaResult<T> = mlua::Result<T>;
 
@@ -109,7 +109,7 @@ struct Cell {
 
 impl Drop for Cell {
     fn drop(&mut self) {
-        // Safety: `owned` came from Box::leak in `wrath.new` and is freed only here.
+        // Safety: `owned` came from Box::leak in `mobius.new` and is freed only here.
         drop(unsafe { Box::from_raw(self.owned.as_ptr()) });
     }
 }
@@ -603,15 +603,15 @@ impl UserData for RenderSettings {
 // The runner
 // ---------------------------------------------------------------------------------------------
 
-/// The `wrath` global scripts see.
-fn wrath_module(lua: &Lua) -> LuaResult<Table> {
-    let wrath = lua.create_table()?;
-    // wrath.new(title, width, height, ambient_color)
-    wrath.set(
+/// The `mobius` global scripts see.
+fn mobius_module(lua: &Lua) -> LuaResult<Table> {
+    let mobius = lua.create_table()?;
+    // mobius.new(title, width, height, ambient_color)
+    mobius.set(
         "new",
         lua.create_function(|_, (title, width, height, ambient): (Option<String>, Option<i32>, Option<i32>, Option<V4>)| {
             let ambient = ambient.map_or(Vec4::new(0.2, 0.2, 0.2, 1.0), |a| a.0);
-            let engine = w::Engine::new(title.as_deref().unwrap_or("Wrath"), width.unwrap_or(1280), height.unwrap_or(720), ambient).map_err(fail)?;
+            let engine = w::Engine::new(title.as_deref().unwrap_or("Mobius"), width.unwrap_or(1280), height.unwrap_or(720), ambient).map_err(fail)?;
             Ok(Engine(Rc::new(RefCell::new(Cell {
                 owned: NonNull::from(Box::leak(Box::new(engine))),
                 frame: std::ptr::null_mut(),
@@ -619,17 +619,17 @@ fn wrath_module(lua: &Lua) -> LuaResult<Table> {
             }))))
         })?,
     )?;
-    // colours from 0-255 numbers or hex codes: wrath.rgb(255, 128, 0) / wrath.hex("#ff8000")
+    // colours from 0-255 numbers or hex codes: mobius.rgb(255, 128, 0) / mobius.hex("#ff8000")
     // (anywhere a colour is taken, a hex code string works too)
-    wrath.set("rgb", lua.create_function(|_, (r, g, b, a): (f32, f32, f32, Option<f32>)| Ok(V4(Vec4::new(r, g, b, a.unwrap_or(255.0)) / 255.0)))?)?;
-    wrath.set("hex", lua.create_function(|_, code: String| parse_hex(&code).map(V4).ok_or_else(|| fail(format!("{code:?} isn't a colour code; use one like \"#ff8000\""))))?)?;
-    wrath.set("version", env!("CARGO_PKG_VERSION"))?;
-    Ok(wrath)
+    mobius.set("rgb", lua.create_function(|_, (r, g, b, a): (f32, f32, f32, Option<f32>)| Ok(V4(Vec4::new(r, g, b, a.unwrap_or(255.0)) / 255.0)))?)?;
+    mobius.set("hex", lua.create_function(|_, code: String| parse_hex(&code).map(V4).ok_or_else(|| fail(format!("{code:?} isn't a colour code; use one like \"#ff8000\""))))?)?;
+    mobius.set("version", env!("CARGO_PKG_VERSION"))?;
+    Ok(mobius)
 }
 
 fn main() {
     let Some(path) = std::env::args().nth(1) else {
-        eprintln!("usage: wrath-luau <script.luau>");
+        eprintln!("usage: mobius-luau <script.luau>");
         std::process::exit(2);
     };
     let source = match std::fs::read_to_string(&path) {
@@ -641,8 +641,8 @@ fn main() {
     };
 
     let lua = Lua::new();
-    let result = wrath_module(&lua)
-        .and_then(|wrath| lua.globals().set("wrath", wrath))
+    let result = mobius_module(&lua)
+        .and_then(|mobius| lua.globals().set("mobius", mobius))
         .and_then(|()| lua.load(&source).set_name(format!("@{path}")).exec());
     if let Err(e) = result {
         eprintln!("{e}");

@@ -63,7 +63,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7b1b4a0adbf971420cca66a75361a1190f34a6762d66361e5cde03dda35d1ed3"
 dependencies = [
  "cfg-if",
- "dbus",
  "libc",
  "log",
  "mach2 0.4.3",
@@ -274,16 +273,6 @@ name = "dasp_sample"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c87e182de0887fd5361989c677c4e8f5000cd9491d6d563161a8f3a5519fc7f"
-
-[[package]]
-name = "dbus"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48b5f0f36f1eebe901b0e6bee369a77ed3396334bf3f09abd46454a576f71819"
-dependencies = [
- "libc",
- "libdbus-sys",
-]
 
 [[package]]
 name = "dispatch2"
@@ -568,15 +557,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
-name = "libdbus-sys"
-version = "0.2.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "328c4789d42200f1eeec05bd86c9c13c7f091d2ba9a6ea35acdf51f31bc0f043"
-dependencies = [
- "pkg-config",
-]
-
-[[package]]
 name = "libm"
 version = "0.2.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -695,6 +675,32 @@ dependencies = [
  "libc",
  "luau0-src",
  "pkg-config",
+]
+
+[[package]]
+name = "mobius-game-engine"
+version = "0.1.0"
+source = "git+https://github.com/maximnota/mobius-game-engine#35e90aa4c460e09caa1868132719d92447cf3354"
+dependencies = [
+ "beryllium",
+ "bytemuck",
+ "fastrand",
+ "fermium",
+ "fontdue",
+ "glam",
+ "kira",
+ "ogl33",
+ "png",
+ "tobj",
+]
+
+[[package]]
+name = "mobius-luau"
+version = "0.1.0"
+dependencies = [
+ "glam",
+ "mlua",
+ "mobius-game-engine",
 ]
 
 [[package]]
@@ -1140,25 +1146,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a7edef6a96b696d4e0cab5ee9ebb7ca155ed95f30a6b45bbb8b97d2727f02424"
 dependencies = [
  "lazy_static",
- "symphonia-bundle-flac",
  "symphonia-bundle-mp3",
  "symphonia-codec-pcm",
  "symphonia-codec-vorbis",
  "symphonia-core",
  "symphonia-format-ogg",
  "symphonia-format-riff",
- "symphonia-metadata",
-]
-
-[[package]]
-name = "symphonia-bundle-flac"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6405d5c34ff6f8f7ca08a4101efe66d21e180f7322ef9359900a0e55698a7892"
-dependencies = [
- "log",
- "symphonia-common",
- "symphonia-core",
  "symphonia-metadata",
 ]
 
@@ -1606,32 +1599,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
-]
-
-[[package]]
-name = "wrath-game-engine"
-version = "0.1.0"
-source = "git+https://github.com/maximnota/wrath-game-engine#62edfbeb53a0d1f8ac3fc0d70d03b85c12f406ef"
-dependencies = [
- "beryllium",
- "bytemuck",
- "fastrand",
- "fermium",
- "fontdue",
- "glam",
- "kira",
- "ogl33",
- "png",
- "tobj",
-]
-
-[[package]]
-name = "wrath-luau"
-version = "0.1.0"
-dependencies = [
- "glam",
- "mlua",
- "wrath-game-engine",
 ]
 
 [[package]]

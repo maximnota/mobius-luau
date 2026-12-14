@@ -1,9 +1,9 @@
-# wrath-luau
+# mobius-luau
 
-[Luau](https://luau.org) scripting for the [Wrath game engine](https://github.com/maximnota/wrath-game-engine). `wrath-luau` is a small program that runs a `.luau` script with a `wrath` global, built with [mlua](https://github.com/mlua-rs/mlua). Luau is compiled in, so there's nothing else to install.
+[Luau](https://luau.org) scripting for the [Mobius game engine](https://github.com/maximnota/mobius-game-engine). `mobius-luau` is a small program that runs a `.luau` script with a `mobius` global, built with [mlua](https://github.com/mlua-rs/mlua). Luau is compiled in, so there's nothing else to install.
 
 ```lua
-local engine = wrath.new("Hello", 1280, 720)
+local engine = mobius.new("Hello", 1280, 720)
 local cube = engine:add_object("cube")
 engine:run(function(dt)
 	cube:rotate(vector.create(0, 1, 0), 90 * dt)
@@ -12,13 +12,13 @@ end)
 
 ## Building and running
 
-The engine comes straight from its GitHub repo (`Cargo.lock` pins the commit; `cargo update -p wrath-game-engine` moves to the latest). Like the engine, the build needs CMake (SDL2 is compiled in statically).
+The engine comes straight from its GitHub repo (`Cargo.lock` pins the commit; `cargo update -p mobius-game-engine` moves to the latest). Like the engine, the build needs CMake (SDL2 is compiled in statically).
 
 ```bash
 cargo run --release -- examples/spinning_shapes.luau
 ```
 
-`target/release/wrath-luau` is a single self-contained binary: copy it anywhere and run `wrath-luau game.luau`. Relative asset paths are looked up from the current folder first.
+`target/release/mobius-luau` is a single self-contained binary: copy it anywhere and run `mobius-luau game.luau`. Relative asset paths are looked up from the current folder first.
 
 A script error, including one inside the `run` callback, stops the game and prints the message with a traceback.
 
@@ -26,7 +26,7 @@ A script error, including one inside the `run` callback, stops the game and prin
 
 3D values are Luau `vector`s (`vector.create(x, y, z)`); a table `{x, y, z}` is accepted too. Colours are tables `{r, g, b}` or `{r, g, b, a}`, quaternions are `{x, y, z, w}`. Names are strings and don't care about case, spaces or underscores. Optional arguments go in an options table.
 
-**`wrath.new(title, width, height, ambient_color)`** returns the engine:
+**`mobius.new(title, width, height, ambient_color)`** returns the engine:
 
 | | |
 |---|---|
@@ -57,4 +57,4 @@ The engine's `run` takes a Rust closure and holds the engine mutably for the who
 
 ## Colours
 
-Colours are tables of red, green, blue, alpha from 0 to 1. To use 0-255 numbers or hex codes instead, use `wrath.rgb(255, 128, 0)` or `wrath.hex("#ff8000")`. A hex string also works anywhere a colour is taken: `cube.color = "#ff8000"`.
+Colours are tables of red, green, blue, alpha from 0 to 1. To use 0-255 numbers or hex codes instead, use `mobius.rgb(255, 128, 0)` or `mobius.hex("#ff8000")`. A hex string also works anywhere a colour is taken: `cube.color = "#ff8000"`.

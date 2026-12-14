@@ -2,7 +2,7 @@
 -- A few lit shapes spinning under a sky. Fly around with WASD + mouse, Escape lets go of the mouse.
 --   cargo run --release -- examples/spinning_shapes.luau
 
-local engine = wrath.new("Wrath from Luau", 1280, 720, { 0.15, 0.15, 0.2, 1 })
+local engine = mobius.new("Mobius from Luau", 1280, 720, { 0.15, 0.15, 0.2, 1 })
 engine.render.hdr = true
 engine.render.gamma_correction = true
 engine.render.bloom = true
